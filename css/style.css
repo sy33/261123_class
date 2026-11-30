@@ -317,8 +317,15 @@ a { color: inherit; text-decoration: none; }
     position: relative; z-index: 2;
   }
   .nav__toggle span {
-    display: block; width: 22px; height: 1.5px; margin: 0 auto;
-    background: currentColor; transition: transform .35s var(--ease);
+    display: block; width: 22px; height: 0; margin: 0 auto;
+    /* 배경색 대신 테두리로 선을 그림: 테두리 두께는 브라우저가 항상 정수 픽셀로 맞춰서
+       화면 배율(125%, 모바일 2.75배 등)이 달라도 두 줄 두께가 똑같이 나옴 */
+    border-top: 2px solid currentColor;
+    transition: transform .35s var(--ease);
+  }
+  /* 밝은 천장 사진 위에서도 흰 아이콘이 보이도록 히어로 윗부분을 조금 더 어둡게 */
+  .hero__overlay {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .35) 100%);
   }
   .nav__links {
     position: fixed; inset: 0; z-index: 1;
@@ -329,8 +336,9 @@ a { color: inherit; text-decoration: none; }
   .nav__links a { font-size: 20px; letter-spacing: .25em; }
   .nav.is-open .nav__links { opacity: 1; visibility: visible; }
   .nav.is-open .nav__logo, .nav.is-open .nav__toggle { color: #fff; }
-  .nav.is-open .nav__toggle span:first-child { transform: translateY(3.75px) rotate(45deg); }
-  .nav.is-open .nav__toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  /* (간격 6px + 두께 2px) ÷ 2 = 4px 씩 모아서 X 모양 */
+  .nav.is-open .nav__toggle span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.is-open .nav__toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
   /* 히어로 */
   .hero__content { padding: 44px 28px; }
