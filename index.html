@@ -56,61 +56,27 @@
           <h2 class="section__title">대표 메뉴</h2>
         </header>
 
-        <div class="menu">
-          <article class="menu__item">
-            <div class="menu__photo slide-left">
-              <img src="images/cafe-latte.jpg" alt="잔에 담긴 카페라떼와 라떼아트" loading="lazy">
-            </div>
-            <div class="menu__text slide-right">
-              <span class="menu__no">01</span>
-              <h3 class="menu__name">Cafe Latte</h3>
-              <p class="menu__kr">카페라떼</p>
-              <p class="menu__desc">고소한 원두와 부드러운 우유가 만난 가장 기본의 맛.</p>
-              <p class="menu__price">5,500</p>
-            </div>
-          </article>
-
-          <article class="menu__item menu__item--reverse">
-            <div class="menu__photo slide-right">
-              <img src="images/strawberry-latte.jpg" alt="딸기가 올라간 딸기라떼" loading="lazy">
-            </div>
-            <div class="menu__text slide-left">
-              <span class="menu__no">02</span>
-              <h3 class="menu__name">Strawberry Latte</h3>
-              <p class="menu__kr">딸기라떼</p>
-              <p class="menu__desc">직접 만든 딸기청으로 달콤하고 상큼하게.</p>
-              <p class="menu__price">6,500</p>
-            </div>
-          </article>
-
-          <article class="menu__item">
-            <div class="menu__photo slide-left">
-              <img src="images/lemonade.jpg" alt="얼음이 담긴 레몬에이드" loading="lazy">
-            </div>
-            <div class="menu__text slide-right">
-              <span class="menu__no">03</span>
-              <h3 class="menu__name">Lemonade</h3>
-              <p class="menu__kr">레몬에이드</p>
-              <p class="menu__desc">톡 쏘는 탄산과 레몬으로 기분까지 산뜻하게.</p>
-              <p class="menu__price">6,000</p>
-            </div>
-          </article>
-
-          <article class="menu__item menu__item--reverse">
-            <div class="menu__photo slide-right">
-              <img src="images/tiramisu.jpg" alt="초콜릿을 올린 티라미수" loading="lazy">
-            </div>
-            <div class="menu__text slide-left">
-              <span class="menu__no">04</span>
-              <h3 class="menu__name">Tiramisu</h3>
-              <p class="menu__kr">티라미수</p>
-              <p class="menu__desc">진한 에스프레소와 마스카포네 크림의 조화.</p>
-              <p class="menu__price">7,000</p>
-            </div>
-          </article>
-        </div>
+        <!-- 메뉴 카드는 Supabase(menus 테이블)에서 불러와 js/menu.js 가 채워 넣습니다 -->
+        <p class="menu-status" id="menuStatus">메뉴를 불러오는 중…</p>
+        <ul class="menu-grid" id="menuGrid"></ul>
+        <nav class="pagination" id="pagination" aria-label="메뉴 페이지"></nav>
       </div>
     </section>
+
+    <!-- 메뉴 상세 팝업 -->
+    <dialog class="modal" id="menuModal" aria-labelledby="modalName">
+      <div class="modal__inner">
+        <button class="modal__close" id="modalClose" type="button" aria-label="닫기">&times;</button>
+        <div class="modal__photo"><img id="modalImg" src="" alt=""></div>
+        <div class="modal__body">
+          <span class="modal__no" id="modalNo"></span>
+          <h3 class="modal__name" id="modalName"></h3>
+          <p class="modal__kr" id="modalKr"></p>
+          <p class="modal__desc" id="modalDesc"></p>
+          <p class="modal__price" id="modalPrice"></p>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ===== 3. 갤러리 ===== -->
     <section class="section section--tint" id="gallery">
@@ -172,6 +138,10 @@
     <p class="footer__copy">&copy; 2026 MELLOW BEAN. All rights reserved.</p>
   </footer>
 
+  <!-- Supabase 라이브러리 → 연결 정보 → 공통 효과 → 메뉴 불러오기 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>

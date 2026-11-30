@@ -60,18 +60,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
 // ----- 4. 스크롤하면 요소가 나타나는 효과 -----
-const targets = document.querySelectorAll('.reveal, .slide-left, .slide-right');
+const observer = (reduceMotion || !('IntersectionObserver' in window))
+  ? null
+  : new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
 
-if (reduceMotion || !('IntersectionObserver' in window)) {
-  targets.forEach(el => el.classList.add('is-visible'));
-} else {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  targets.forEach(el => observer.observe(el));
-}
+// 나중에 추가되는 요소(예: Supabase 에서 불러온 메뉴 카드)도 이 함수로 등록
+window.observeReveal = (elements) => {
+  elements.forEach(el => observer ? observer.observe(el) : el.classList.add('is-visible'));
+};
+window.observeReveal(document.querySelectorAll('.reveal'));
