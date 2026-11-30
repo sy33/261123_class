@@ -11,6 +11,6 @@
 
 window.MELLOW_CONFIG = {
   SUPABASE_URL: 'https://cxnjxqquydnwsmlmkqur.supabase.co',
-  SUPABASE_KEY: '여기에_공개용_키를_붙여넣기',
+  SUPABASE_KEY: 'sb_publishable_6RGokx9veMzSqll0GEdQ5A_GtYsi4fF',
   MENUS_PER_PAGE: 12,
 };
