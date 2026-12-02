@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 | MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+  <aside class="auth__visual auth__visual--signup" aria-hidden="true">
+    <div class="auth__visual-text">
+      <p class="auth__visual-label">Join us</p>
+      <p class="auth__visual-logo">MELLOW BEAN</p>
+    </div>
+  </aside>
+
+  <main class="auth">
+    <a href="index.html" class="auth__logo">MELLOW BEAN</a>
+
+    <div class="auth__card">
+      <h1 class="auth__title">회원가입</h1>
+      <p class="auth__sub">MELLOW BEAN의 단골이 되어주세요.</p>
+
+      <form class="auth__form" id="signupForm" novalidate>
+        <label class="field">
+          <span class="field__label">이름</span>
+          <input class="field__input" type="text" name="name" autocomplete="name" placeholder="홍길동" maxlength="20" required>
+        </label>
+        <label class="field">
+          <span class="field__label">아이디 (이메일)</span>
+          <input class="field__input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="field">
+          <span class="field__label">비밀번호</span>
+          <input class="field__input" type="password" name="password" autocomplete="new-password" placeholder="6자 이상" minlength="6" required>
+        </label>
+        <label class="field">
+          <span class="field__label">비밀번호 확인</span>
+          <input class="field__input" type="password" name="password2" autocomplete="new-password" placeholder="한 번 더 입력" minlength="6" required>
+        </label>
+
+        <p class="auth__msg" id="authMsg" role="alert" hidden></p>
+
+        <button type="submit" class="auth__submit">가입하기</button>
+      </form>
+
+      <div class="auth__switch">
+        <span>이미 회원이신가요?</span>
+        <a href="login.html" class="auth__switch-btn">로그인</a>
+      </div>
+    </div>
+
+    <a href="index.html" class="auth__back">← 메인으로 돌아가기</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

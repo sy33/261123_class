@@ -77,7 +77,27 @@ a { color: inherit; text-decoration: none; }
   content: ''; position: absolute; left: 0; bottom: -4px;
   width: 0; height: 1px; background: currentColor; transition: width .3s var(--ease);
 }
+.nav { justify-content: flex-start; }
+.nav__links { margin-left: auto; }
 .nav__toggle { display: none; } /* 데스크톱·태블릿에서는 숨김 */
+
+/* 우측 상단 로그인 버튼 */
+.nav__auth { display: flex; align-items: center; gap: 14px; margin-left: 36px; }
+.nav__auth-name {
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  padding: 8px 2px; border-bottom: 1px solid transparent; transition: border-color .3s;
+}
+.nav__auth-name:hover { border-bottom-color: currentColor; } /* 클릭하면 마이페이지 */
+.nav__auth-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 18px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: .05em;
+  color: inherit; background: none; border: 1px solid currentColor; cursor: pointer;
+  white-space: nowrap; transition: background .3s, color .3s;
+}
+.nav__auth-btn:hover { background: #fff; color: var(--color-navy); border-color: #fff; }
+.nav.is-scrolled .nav__auth-btn:hover { background: var(--color-navy); color: #fff; border-color: var(--color-navy); }
+.nav__auth-btn:disabled { opacity: .5; cursor: default; }
 
 /* 마우스가 있는 기기에서만 hover 효과 (터치 기기에서 효과가 남는 문제 방지) */
 @media (hover: hover) {
@@ -179,6 +199,16 @@ a { color: inherit; text-decoration: none; }
 .menu-card__price {
   font-family: var(--font-title); font-weight: 500; color: var(--color-navy);
   padding-top: 12px; margin-top: 14px; border-top: 1px solid var(--color-navy); min-width: 64px;
+}
+
+/* 사진이 없는 메뉴 */
+.menu-card__photo.is-empty, .modal__photo.is-empty {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-bg-tint);
+}
+.menu-card__photo.is-empty::after, .modal__photo.is-empty::after {
+  content: 'MELLOW BEAN';
+  font-family: var(--font-title); font-size: 12px; letter-spacing: .3em; color: var(--color-muted);
 }
 
 /* 페이지 번호 */
@@ -310,7 +340,15 @@ a { color: inherit; text-decoration: none; }
   /* 상단 메뉴 → 햄버거 + 전체화면 메뉴 */
   .nav, .nav.is-scrolled { padding: 10px 12px 10px 20px; }
   .nav__logo { font-size: 13px; position: relative; z-index: 2; transition: color .4s; }
+  /* 순서: 로고 · 로그인 버튼 · 햄버거 */
+  .nav__auth { order: 2; margin-left: auto; gap: 8px; position: relative; z-index: 2; }
+  /* 좁은 화면: 이름(마이페이지 링크)만 보이고, 로그아웃은 마이페이지에서 */
+  .nav__auth-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+  .nav__auth-name + .nav__auth-btn { display: none; }
+  .nav__auth-btn { min-height: 34px; padding: 0 12px; font-size: 12px; }
+  .nav.is-open .nav__auth { visibility: hidden; }
   .nav__toggle {
+    order: 3; margin-left: 4px;
     display: flex; flex-direction: column; justify-content: center; gap: 6px;
     width: 44px; height: 44px; /* 손가락으로 누르기 좋은 최소 크기 */
     background: none; border: 0; cursor: pointer; color: inherit;

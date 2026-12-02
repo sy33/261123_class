@@ -6,8 +6,7 @@
 // =========================================================
 
 (() => {
-  const { SUPABASE_URL, SUPABASE_KEY, MENUS_PER_PAGE } = window.MELLOW_CONFIG;
-  const PER_PAGE = MENUS_PER_PAGE || 12;
+  const PER_PAGE = window.MELLOW_CONFIG?.MENUS_PER_PAGE || 12;
 
   const grid = document.getElementById('menuGrid');
   const statusEl = document.getElementById('menuStatus');
@@ -34,11 +33,11 @@
   };
 
   // ----- 연결 정보 확인 -----
-  if (!window.supabase || !SUPABASE_KEY || SUPABASE_KEY.startsWith('여기에')) {
+  const db = window.sb; // js/supabase-client.js 에서 만든 공통 연결
+  if (!db) {
     showStatus('메뉴를 불러올 수 없어요. js/config.js 에 Supabase 공개용 키를 넣어주세요.');
     return;
   }
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   // ----- 1. 메뉴 불러오기 (해당 페이지 12개만) -----
   async function loadPage(page, { scroll = false } = {}) {
@@ -47,7 +46,7 @@
 
     const { data, count, error } = await db
       .from('menus')
-      .select('id, sort_order, name_en, name_ko, description, detail, price, image_url', { count: 'exact' })
+      .select('*', { count: 'exact' }) // detail 칸이 아직 없어도 오류 나지 않게 전체 선택
       .eq('is_visible', true)
       .order('sort_order', { ascending: true })
       .order('id', { ascending: true })
@@ -90,11 +89,15 @@
 
       const photo = document.createElement('span');
       photo.className = 'menu-card__photo';
-      const img = document.createElement('img');
-      img.src = m.image_url || 'images/cafe-latte.jpg';
-      img.alt = m.name_ko;
-      img.loading = 'lazy';
-      photo.append(img);
+      if (m.image_url) {
+        const img = document.createElement('img');
+        img.src = m.image_url;
+        img.alt = m.name_ko;
+        img.loading = 'lazy';
+        photo.append(img);
+      } else {
+        photo.classList.add('is-empty'); // 사진 없는 메뉴 → 빈 카드
+      }
 
       const no = el('span', 'menu-card__no', number);
       const name = el('span', 'menu-card__name', m.name_en);
@@ -146,8 +149,9 @@
   // ----- 4. 상세 팝업 -----
   function openModal(m, number, trigger) {
     lastTrigger = trigger;
-    modalImg.src = m.image_url || 'images/cafe-latte.jpg';
-    modalImg.alt = m.name_ko;
+    modalImg.hidden = !m.image_url;
+    modalImg.parentElement.classList.toggle('is-empty', !m.image_url);
+    if (m.image_url) { modalImg.src = m.image_url; modalImg.alt = m.name_ko; }
     modalNo.textContent = number;
     modalName.textContent = m.name_en;
     modalKr.textContent = m.name_ko;

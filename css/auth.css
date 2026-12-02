@@ -1,0 +1,131 @@
+/* =========================================================
+   로그인 · 회원가입 페이지 (login.html, signup.html)
+   색·글꼴 변수는 style.css 의 :root 를 그대로 사용합니다.
+   ========================================================= */
+
+.auth-page {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+
+/* ----- 왼쪽 사진 ----- */
+.auth__visual {
+  position: sticky; top: 0; height: 100vh; height: 100svh; /* 스크롤해도 사진 고정 */
+  background: url('../images/cafe-interior.jpg') center / cover no-repeat;
+}
+.auth__visual--signup { background-image: url('../images/latte-with-cookie.jpg'); }
+.auth__visual::after { content: ''; position: absolute; inset: 0; background: rgba(31, 42, 68, .35); }
+.auth__visual-text {
+  position: absolute; left: 48px; bottom: 48px; z-index: 1;
+  background: var(--color-navy); color: #fff; padding: 28px 36px;
+}
+.auth__visual-label {
+  font-family: var(--font-title); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; opacity: .7;
+}
+.auth__visual-logo { font-family: var(--font-title); font-weight: 300; font-size: 28px; letter-spacing: .15em; margin-top: 6px; }
+
+/* ----- 오른쪽 폼 ----- */
+.auth {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 24px;
+}
+.auth__logo {
+  font-family: var(--font-title); font-weight: 700; letter-spacing: .25em; font-size: 15px;
+  color: var(--color-navy); margin-bottom: 48px;
+}
+.auth__card { width: 100%; max-width: 380px; }
+.auth__title { font-size: 28px; font-weight: 600; color: var(--color-navy); }
+.auth__sub { color: var(--color-muted); margin: 6px 0 36px; }
+
+.auth__form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field__label { font-size: 13px; font-weight: 500; color: var(--color-navy); }
+.field__input {
+  height: 50px; padding: 0 16px;
+  font: inherit; font-size: 16px; /* 16px 이상이어야 아이폰에서 자동 확대 안 됨 */
+  color: var(--color-text); background: #fff;
+  border: 1px solid #D5D8DE; border-radius: 0;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field__input::placeholder { color: #B4B8C0; }
+.field__input:focus { outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 3px rgba(31, 42, 68, .12); }
+
+.auth__msg { font-size: 14px; padding: 12px 14px; line-height: 1.5; }
+.auth__msg[hidden] { display: none; }
+.auth__msg--error { background: #FDECEC; color: #B3261E; }
+.auth__msg--success { background: #E9F2EC; color: #1E6B3A; }
+
+.auth__submit {
+  height: 52px; margin-top: 8px;
+  font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .05em;
+  color: #fff; background: var(--color-navy); border: 1px solid var(--color-navy); cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.auth__submit:hover:not(:disabled) { background: #fff; color: var(--color-navy); }
+.auth__submit:disabled { opacity: .6; cursor: default; }
+
+.auth__switch {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 32px; padding-top: 24px; border-top: 1px solid #E6E8EC;
+  font-size: 14px; color: var(--color-muted);
+}
+.auth__switch-btn {
+  flex-shrink: 0; padding: 10px 20px;
+  font-weight: 600; color: var(--color-navy); border: 1px solid var(--color-navy);
+  transition: background .3s, color .3s;
+}
+.auth__switch-btn:hover { background: var(--color-navy); color: #fff; }
+
+button.auth__switch-btn { font: inherit; font-weight: 600; background: none; cursor: pointer; }
+
+/* ----- 소셜 로그인 ----- */
+.social { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.social__divider {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
+  font-size: 13px; color: var(--color-muted);
+}
+.social__divider::before, .social__divider::after { content: ''; flex: 1; height: 1px; background: #E6E8EC; }
+.social__btn {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 52px; width: 100%;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  border: 1px solid transparent; transition: filter .2s;
+}
+.social__btn:hover:not(:disabled) { filter: brightness(.95); }
+.social__btn:disabled { opacity: .6; cursor: default; }
+.social__btn:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+.social__icon { position: absolute; left: 18px; width: 22px; height: 22px; }
+.social__btn--kakao { background: #FEE500; color: rgba(0, 0, 0, .85); }
+.social__btn--google { background: #fff; color: #1F1F1F; border-color: #D5D8DE; }
+.social__btn--naver { background: #03C75A; color: #fff; }
+
+/* ----- 마이페이지 ----- */
+.auth__visual--mypage { background-image: url('../images/hand-drip-brewing.jpg'); }
+.auth__card[hidden] { display: none; }
+.my-section__title {
+  font-family: var(--font-title); font-size: 12px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--color-navy); padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--color-navy);
+}
+.my-info { margin-bottom: 48px; }
+.my-info__list { display: flex; flex-direction: column; gap: 14px; }
+.my-info__list div { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
+.my-info__list dt { color: var(--color-muted); flex-shrink: 0; }
+.my-info__list dd { color: var(--color-text); font-weight: 500; text-align: right; word-break: break-all; }
+
+.auth__back { margin-top: 40px; font-size: 13px; color: var(--color-muted); }
+.auth__back:hover { color: var(--color-navy); }
+
+/* ----- 태블릿 ----- */
+@media (max-width: 1024px) {
+  .auth-page { grid-template-columns: 2fr 3fr; }
+  .auth__visual-text { left: 24px; bottom: 24px; right: 24px; padding: 20px 24px; }
+  .auth__visual-logo { font-size: 20px; }
+}
+
+/* ----- 모바일 : 사진 숨기고 폼만 ----- */
+@media (max-width: 767px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth__visual { display: none; }
+  .auth { justify-content: flex-start; padding: 40px 20px; }
+  .auth__logo { margin-bottom: 40px; }
+}

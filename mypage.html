@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이페이지 | MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+  <aside class="auth__visual auth__visual--mypage" aria-hidden="true">
+    <div class="auth__visual-text">
+      <p class="auth__visual-label">My page</p>
+      <p class="auth__visual-logo">MELLOW BEAN</p>
+    </div>
+  </aside>
+
+  <main class="auth">
+    <a href="index.html" class="auth__logo">MELLOW BEAN</a>
+
+    <div class="auth__card" id="mypage" hidden>
+      <!-- 1. 인사 -->
+      <h1 class="auth__title"><span id="myName"></span>님</h1>
+      <p class="auth__sub">MELLOW BEAN을 찾아주셔서 고마워요.</p>
+
+      <!-- 2. 내 정보 -->
+      <section class="my-info" aria-labelledby="infoTitle">
+        <h2 class="my-section__title" id="infoTitle">내 정보</h2>
+        <dl class="my-info__list">
+          <div><dt>이름</dt><dd id="infoName"></dd></div>
+          <div><dt>아이디 (이메일)</dt><dd id="infoEmail"></dd></div>
+          <div><dt>가입일</dt><dd id="infoJoined"></dd></div>
+        </dl>
+      </section>
+
+      <!-- 3. 비밀번호 변경 -->
+      <section aria-labelledby="pwTitle">
+        <h2 class="my-section__title" id="pwTitle">비밀번호 변경</h2>
+        <form class="auth__form" id="passwordForm" novalidate>
+          <label class="field">
+            <span class="field__label">현재 비밀번호</span>
+            <input class="field__input" type="password" name="current" autocomplete="current-password" required>
+          </label>
+          <label class="field">
+            <span class="field__label">새 비밀번호</span>
+            <input class="field__input" type="password" name="password" autocomplete="new-password" placeholder="6자 이상" minlength="6" required>
+          </label>
+          <label class="field">
+            <span class="field__label">새 비밀번호 확인</span>
+            <input class="field__input" type="password" name="password2" autocomplete="new-password" placeholder="한 번 더 입력" minlength="6" required>
+          </label>
+
+          <p class="auth__msg" id="authMsg" role="alert" hidden></p>
+
+          <button type="submit" class="auth__submit">비밀번호 변경</button>
+        </form>
+      </section>
+
+      <div class="auth__switch">
+        <span>다른 계정으로 이용하시나요?</span>
+        <button type="button" class="auth__switch-btn" id="logoutBtn">로그아웃</button>
+      </div>
+    </div>
+
+    <a href="index.html" class="auth__back">← 메인으로 돌아가기</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>
